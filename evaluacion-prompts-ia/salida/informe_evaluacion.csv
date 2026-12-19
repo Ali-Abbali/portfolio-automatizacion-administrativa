@@ -1,0 +1,5 @@
+caso,v1,v1_detalle,v2,v2_detalle
+devolucion-plazo,FALLO,"json=no, cita=no, contenido=sí",OK,"json=sí, cita=sí, contenido=sí"
+envio-gratis,FALLO,"json=no, cita=no, contenido=no",OK,"json=sí, cita=sí, contenido=sí"
+garantia-anos,OK,"json=sí, cita=sí, contenido=sí",OK,"json=sí, cita=sí, contenido=sí"
+sin-evidencia,FALLO,"json=no, cita=sí, contenido=no",OK,"json=sí, cita=sí, contenido=sí"

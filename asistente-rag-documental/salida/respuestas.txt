@@ -1,0 +1,17 @@
+Pregunta: ¿Cuántos días tengo para devolver un producto?
+Respuesta: Las devoluciones se aceptan durante los 30 días siguientes a la compra.
+  Fuente: [politica_devoluciones.txt] "Las devoluciones se aceptan durante los 30 días siguientes a la compra."
+  Fuente: [politica_devoluciones.txt] "El producto debe devolverse sin usar y con el embalaje original."
+
+Pregunta: ¿El envío es gratis a partir de qué importe?
+Respuesta: El envío es gratuito en pedidos iguales o superiores a 50 EUR.
+  Fuente: [envios_y_plazos.txt] "El envío es gratuito en pedidos iguales o superiores a 50 EUR."
+  Fuente: [envios_y_plazos.txt] "El envío estándar tarda entre 2 y 4 días laborables y cuesta 4,95 EUR."
+
+Pregunta: ¿Cuántos años de garantía tienen los productos?
+Respuesta: Todos los productos tienen una garantía mínima de 2 años desde la entrega.
+  Fuente: [garantia_productos.txt] "Todos los productos tienen una garantía mínima de 2 años desde la entrega."
+  Fuente: [garantia_productos.txt] "La garantía cubre defectos de fabricación y fallos de funcionamiento."
+
+Pregunta: ¿Hacéis reparación de bicicletas?
+Respuesta: No hay evidencia en los documentos para responder a eso; se deriva a una persona.

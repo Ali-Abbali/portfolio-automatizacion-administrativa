@@ -1,6 +1,6 @@
 # Automatización de procesos e IA aplicada — Ali Abbali Cheqrouni
 
-Catorce proyectos funcionales de automatización de procesos e IA aplicada a la empresa, cada uno ejecutable con sus datos de ejemplo y con salida real verificada.
+Dieciocho proyectos funcionales de automatización de procesos e IA aplicada a la empresa, cada uno ejecutable con sus datos de ejemplo y con salida real verificada.
 Procesos administrativos y contables, marketing y contenidos, finanzas y datos, y agentes de IA con revisión humana de las excepciones.
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
@@ -8,6 +8,7 @@ Procesos administrativos y contables, marketing y contenidos, finanzas y datos, 
 ![Excel](https://img.shields.io/badge/Excel-openpyxl-217346?logo=microsoftexcel&logoColor=white)
 ![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-blue)
 ![Último commit](https://img.shields.io/github/last-commit/Ali-Abbali/portfolio-automatizacion-administrativa)
+[![CI](https://github.com/Ali-Abbali/portfolio-automatizacion-administrativa/actions/workflows/ci.yml/badge.svg)](https://github.com/Ali-Abbali/portfolio-automatizacion-administrativa/actions/workflows/ci.yml)
 
 [LinkedIn](https://www.linkedin.com/in/ali-abbali) · [zhibali876@gmail.com](mailto:zhibali876@gmail.com)
 
@@ -16,6 +17,37 @@ Procesos administrativos y contables, marketing y contenidos, finanzas y datos, 
 ## Qué hay aquí
 
 Cada carpeta es un proyecto completo e independiente: código, datos de ejemplo ficticios, lanzador para Windows y la salida que genera al ejecutarlo. No son maquetas: el conciliador cruza 12 facturas y separa las dudosas, el dashboard genera un Excel con fórmulas vivas, el generador crea documentos Word reales y el flujo de n8n se importa tal cual. El criterio común es automatizar lo repetitivo y dejar las excepciones a revisión humana.
+
+## Cómo funciona todo esto
+
+```mermaid
+flowchart LR
+    A[Entrada: CSV, documentos, correos, mensajes] --> B[Proceso: Python / n8n / IA]
+    B --> C{Validación}
+    C -->|Cuadra y consta| D[Automático: informe, registro, respuesta con cita]
+    C -->|Dudoso o sin evidencia| E[Revisión humana]
+    D --> F[Salida verificable]
+    E --> F
+```
+
+## Resultados honestos
+
+Cifras reales de ejecutar cada proyecto insignia con sus datos de ejemplo incluidos, y su límite declarado:
+
+| Proyecto | Resultado con los datos de ejemplo | Límite |
+|---|---|---|
+| Conciliador de facturas y recibos | 12 facturas: 9 conciliadas, 1 a revisar, 2 sin recibo, 1 recibo huérfano | Cruza por referencia o importe único; no lee extractos bancarios reales |
+| Extractor de datos de facturas | 5 facturas: 3 válidas, 2 a revisión (IVA que no cuadra, importes ausentes) | Trabaja sobre texto ya extraído; el OCR en sí no está incluido |
+| Asistente RAG documental | 4 preguntas: 3 respondidas citando documento y fragmento, 1 derivada sin evidencia | Búsqueda TF-IDF offline; no redacta con un LLM ni lee PDF |
+| Evaluación de prompts de IA | Prompt v1: 1/4 casos aprobados; v2: 4/4 (JSON, cita y contenido) | Respuestas de ejemplo offline; falta ejecutar contra un modelo real |
+| Bot de WhatsApp para leads | 3 leads simulados: 2 cualificados y derivados, 1 en cualificación | Simulador offline; no envía mensajes reales de WhatsApp |
+| Sincronizador de contactos CRM | 7 contactos: 3 limpios, 2 duplicados, 2 rechazados con motivo | Cliente CRM simulado; falta el conector con un CRM real |
+
+## Qué es ficticio y qué no
+
+**Ficticio:** todas las empresas, personas, importes, correos y documentos de ejemplo. Ningún dato real de empresa o cliente forma parte del repositorio, y ningún proyecto está desplegado para una empresa.
+
+**No ficticio:** el código, que se ejecuta de verdad con un comando; las salidas, generadas al ejecutar cada proyecto; los tests (22, con pytest) y el CI con ruff que los verifica en cada cambio; y el criterio de diseño: lo dudoso va a revisión humana.
 
 ## Proyectos
 
@@ -30,6 +62,7 @@ Cada carpeta es un proyecto completo e independiente: código, datos de ejemplo 
 | [Generador de documentos Excel a Word](generador-documentos-excel-word/) | Documentos Word reales generados desde una tabla: una solicitud de vacaciones por empleado, con los días calculados | Python · python-docx · Excel/CSV | 4 documentos .docx |
 | [Extractor de datos de facturas](extractor-datos-facturas/) | Extracción de número, proveedor, fecha, base, IVA y total del texto de facturas, con validación aritmética | Python · regex · CSV | CSV de facturas extraídas |
 | [Seguimiento de candidaturas](seguimiento-candidaturas/) | CRM ligero de procesos abiertos: detecta los que llevan 7+ días sin contacto y prepara el texto de seguimiento | Python · CSV | Textos de seguimiento |
+| [Sincronizador de contactos CRM](sincronizador-crm/) | Limpieza y deduplicación de contactos normalizando teléfonos y correos, con informe dry-run antes de escribir | Python · CSV | CSV limpio para el CRM |
 
 ### Marketing y contenidos
 
@@ -37,6 +70,7 @@ Cada carpeta es un proyecto completo e independiente: código, datos de ejemplo 
 |---|---|---|---|
 | [Pipeline de contenido para LinkedIn](pipeline-contenido-linkedin/) | Calendario editorial de 4 semanas con borradores completos, todos pendientes de aprobación humana antes de publicar | Python · CSV | Calendario CSV con borradores |
 | [Automatización de marketing](automatizacion-marketing/) | Puntuación de contactos por señales de interés y borrador de seguimiento según nivel, pendiente de revisión | Python · CSV | CSV puntuado con borradores |
+| [Bot de WhatsApp para captación de leads](bot-whatsapp-leads/) | Simulador de bot de cualificación con estados nuevo, cualificando, cualificado y derivado a humano | Python · máquina de estados | Leads cualificados en CSV |
 
 ### Finanzas y datos
 
@@ -52,6 +86,8 @@ Cada carpeta es un proyecto completo e independiente: código, datos de ejemplo 
 | [Clasificador de correos con IA](clasificador-correos-ia/) | Clasificación de correos por tipo y urgencia, con los casos ambiguos derivados a revisión humana e incluye el prompt equivalente para un LLM | Python · prompt LLM | CSV de clasificación |
 | [Asistente FAQ interno](asistente-faq-interno/) | Respuestas a preguntas frecuentes desde una base de conocimiento, citando la sección fuente y derivando lo que no sabe | Python · Markdown | Respuesta con fuente / derivación |
 | [Agente de IA para pymes](agente-ia-pymes/) | Atención al cliente desde una base de conocimiento verificada, citando la fuente y registrando lo que deriva a una persona | Python · CSV | Respuesta con fuente / derivación registrada |
+| [Asistente RAG documental](asistente-rag-documental/) | Respuestas desde documentos TXT con similitud TF-IDF propia, citando documento y fragmento; sin evidencia, deriva | Python · TF-IDF | Respuesta con citas / derivación |
+| [Evaluación de prompts de IA](evaluacion-prompts-ia/) | Casos versionados que comprueban JSON válido, citas y contenido, comparando la v1 y la v2 de un prompt | Python · JSON | Informe de evaluación CSV |
 
 ## Cómo probarlo
 
@@ -91,7 +127,13 @@ portfolio-automatizacion-administrativa/
 ├── panel-finanzas-personales/
 ├── clasificador-correos-ia/
 ├── asistente-faq-interno/
-└── agente-ia-pymes/
+├── agente-ia-pymes/
+├── asistente-rag-documental/
+├── bot-whatsapp-leads/
+├── sincronizador-crm/
+├── evaluacion-prompts-ia/
+├── tests/                   # 22 tests con pytest
+└── .github/workflows/ci.yml # ruff + pytest en cada cambio
 ```
 
 ## Sobre el autor

@@ -1,0 +1,6 @@
+[
+  {"id": "devolucion-plazo", "respuesta": "Tienes 30 días para devolver el producto."},
+  {"id": "envio-gratis", "respuesta": "El envío es gratis en pedidos grandes."},
+  {"id": "garantia-anos", "respuesta": "{\"respuesta\": \"La garantía es de 2 años.\", \"fuente\": \"garantia_productos.txt\"}"},
+  {"id": "sin-evidencia", "respuesta": "Sí, reparamos bicicletas en tienda."}
+]

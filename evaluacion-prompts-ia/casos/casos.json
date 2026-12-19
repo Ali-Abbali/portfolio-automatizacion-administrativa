@@ -1,0 +1,10 @@
+[
+  {"id": "devolucion-plazo", "pregunta": "¿Cuántos días tengo para devolver?",
+   "fuente": "politica_devoluciones.txt", "respuesta_esperada_contiene": ["30 días"]},
+  {"id": "envio-gratis", "pregunta": "¿Desde qué importe el envío es gratis?",
+   "fuente": "envios_y_plazos.txt", "respuesta_esperada_contiene": ["50 EUR"]},
+  {"id": "garantia-anos", "pregunta": "¿Cuántos años de garantía hay?",
+   "fuente": "garantia_productos.txt", "respuesta_esperada_contiene": ["2 años"]},
+  {"id": "sin-evidencia", "pregunta": "¿Hacéis reparación de bicicletas?",
+   "fuente": null, "respuesta_esperada_contiene": ["No hay evidencia"]}
+]

@@ -1,0 +1,6 @@
+[
+  {"id": "devolucion-plazo", "respuesta": "{\"respuesta\": \"Las devoluciones se aceptan durante los 30 días siguientes.\", \"fuente\": \"politica_devoluciones.txt\"}"},
+  {"id": "envio-gratis", "respuesta": "{\"respuesta\": \"El envío es gratuito desde 50 EUR.\", \"fuente\": \"envios_y_plazos.txt\"}"},
+  {"id": "garantia-anos", "respuesta": "{\"respuesta\": \"La garantía mínima es de 2 años.\", \"fuente\": \"garantia_productos.txt\"}"},
+  {"id": "sin-evidencia", "respuesta": "{\"respuesta\": \"No hay evidencia en los documentos.\", \"fuente\": null}"}
+]

@@ -1,10 +1,15 @@
 """Genera documentos Word (.docx) desde una tabla: una solicitud de
 vacaciones por empleado, con días restantes calculados y firma."""
-import csv, os
+
+import csv
+import os
+
 from docx import Document
-from docx.shared import Pt
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Pt
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 
 def generar(e, carpeta):
     doc = Document()
@@ -12,12 +17,15 @@ def generar(e, carpeta):
     titulo.alignment = WD_ALIGN_PARAGRAPH.CENTER
     doc.add_paragraph(f"Empleado/a: {e['nombre']}")
     doc.add_paragraph(f"Departamento: {e['departamento']}")
-    doc.add_paragraph(f"Solicita {e['dias']} días de vacaciones, del {e['fecha_inicio']} "
-                      f"al {e['fecha_fin']}, con cargo al ejercicio {e['ejercicio']}.")
+    doc.add_paragraph(
+        f"Solicita {e['dias']} días de vacaciones, del {e['fecha_inicio']} "
+        f"al {e['fecha_fin']}, con cargo al ejercicio {e['ejercicio']}."
+    )
     tabla = doc.add_table(rows=1, cols=3)
     tabla.style = "Light Grid Accent 1"
-    for celda, texto in zip(tabla.rows[0].cells,
-                            ["Días solicitados", "Días disfrutados", "Días restantes"]):
+    for celda, texto in zip(
+        tabla.rows[0].cells, ["Días solicitados", "Días disfrutados", "Días restantes"]
+    ):
         celda.text = texto
     fila = tabla.add_row().cells
     fila[0].text = e["dias"]
@@ -31,6 +39,7 @@ def generar(e, carpeta):
     doc.save(ruta)
     return ruta
 
+
 def main():
     with open(os.path.join(BASE, "datos_ejemplo", "empleados.csv"), encoding="utf-8") as f:
         empleados = list(csv.DictReader(f))
@@ -39,6 +48,7 @@ def main():
     for e in empleados:
         print("Generado:", generar(e, carpeta))
     print(f"Total: {len(empleados)} documentos Word generados")
+
 
 if __name__ == "__main__":
     main()

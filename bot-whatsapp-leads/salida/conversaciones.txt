@@ -1,0 +1,43 @@
+--- Lead nuevo (estado: nuevo) ---
+Bot: Hola, gracias por escribirnos. ¿Cómo te llamas?
+Cliente: Lucía Ferrer
+Bot: ¿Qué necesitas automatizar o resolver en tu empresa?
+Cliente: Automatizar las facturas de proveedores
+Bot: ¿Cuántas personas sois en la empresa?
+Cliente: 12 personas
+Bot: ¿Tenéis un presupuesto aproximado para el proyecto?
+Cliente: Unos 2.000 EUR
+Bot: ¿Me dejas un correo o teléfono para que te llame una persona?
+Cliente: lucia@empresa-ejemplo.es
+Bot: Perfecto, Lucía Ferrer. Te paso con una persona del equipo que te contactará con una propuesta.
+[Estado final: derivado a humano]
+
+--- Lead nuevo (estado: nuevo) ---
+Bot: Hola, gracias por escribirnos. ¿Cómo te llamas?
+Cliente: Marco Ruiz
+Bot: ¿Qué necesitas automatizar o resolver en tu empresa?
+Cliente: Un bot para responder clientes
+Bot: ¿Cuántas personas sois en la empresa?
+Cliente: Somos unos cuantos
+Bot: ¿Me dices un número aproximado de personas?
+Cliente: 5
+Bot: ¿Tenéis un presupuesto aproximado para el proyecto?
+Cliente: Sin presupuesto cerrado
+Bot: ¿Me dejas un correo o teléfono para que te llame una persona?
+Cliente: 666111222
+Bot: Perfecto, Marco Ruiz. Te paso con una persona del equipo que te contactará con una propuesta.
+[Estado final: derivado a humano]
+
+--- Lead nuevo (estado: nuevo) ---
+Bot: Hola, gracias por escribirnos. ¿Cómo te llamas?
+Cliente: Ana Vidal
+Bot: ¿Qué necesitas automatizar o resolver en tu empresa?
+Cliente: Conciliar pagos cada mes
+Bot: ¿Cuántas personas sois en la empresa?
+Cliente: 3
+Bot: ¿Tenéis un presupuesto aproximado para el proyecto?
+Cliente: 500 EUR
+Bot: ¿Me dejas un correo o teléfono para que te llame una persona?
+Cliente: mejor por aquí
+Bot: Necesito un correo o un teléfono de 9 dígitos para poder contactarte. ¿Me lo dejas?
+[Estado final: cualificando]
