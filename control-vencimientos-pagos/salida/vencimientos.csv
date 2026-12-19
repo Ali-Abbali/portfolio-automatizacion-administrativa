@@ -1,0 +1,8 @@
+proveedor,concepto,importe,vencimiento,dias,prioridad
+Alfa Suministros,Material de oficina,1210.00,2026-01-10,-5,VENCIDO
+Beta Servicios,Mantenimiento trimestral,605.00,2026-01-18,3,ESTA SEMANA
+Gamma Energía,Factura electricidad,342.55,2026-01-20,5,ESTA SEMANA
+Delta Papelería,Papel y tóner,88.00,2026-01-25,10,ESTE MES
+Épsilon Limpieza,Limpieza enero,363.00,2026-02-01,17,ESTE MES
+Zeta Informática,Licencias anuales,1452.00,2026-02-10,26,ESTE MES
+Beta Servicios,Reparación urgente,217.80,2026-03-15,59,MÁS ADELANTE

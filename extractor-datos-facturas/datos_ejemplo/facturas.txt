@@ -1,3 +1,33 @@
-Factura F-001 | Proveedor Alfa | 05/01/2026 | Base 100,00 | IVA 21,00 | Total 121,00
-Factura F-002 | Proveedor Beta | 12/01/2026 | Base 200,00 | IVA 42,00 | Total 242,00
-Factura F-003 | Proveedor Gamma | 20/01/2026 | Base 50,00 | IVA 10,50 | Total 99,99
+Factura A-2026-031
+Proveedor: Alfa Suministros SL
+Fecha: 05/01/2026
+Base imponible: 1.000,00
+IVA 21%: 210,00
+Total: 1.210,00
+===
+Factura B-118
+Proveedor: Beta Servicios SA
+Fecha: 07/01/2026
+Base imponible: 500,00
+IVA 21%: 105,00
+Total: 605,00
+===
+Factura G-2026-77
+Proveedor: Gamma Energía SL
+Fecha: 09/01/2026
+Base imponible: 283,20
+IVA 21%: 59,47
+Total: 342,67
+===
+Factura D-45
+Proveedor: Delta Papelería
+Fecha: 11/01/2026
+Base imponible: 80,00
+IVA 10%: 8,00
+Total: 95,00
+===
+Factura E-2026-9
+Proveedor: Épsilon Limpieza
+Fecha: 13/01/2026
+Base imponible: 300,00
+Total: 363,00

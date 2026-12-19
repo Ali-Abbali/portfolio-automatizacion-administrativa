@@ -1,0 +1,9 @@
+asunto,tipo,urgencia,nota
+Factura FAC-210 con vencimiento próximo,FACTURA_PROVEEDOR,normal,3 coincidencias
+URGENTE: último aviso de pago vencido,FACTURA_PROVEEDOR,ALTA,1 coincidencias
+Solicitud de presupuesto,CLIENTE,normal,3 coincidencias
+Días de vacaciones de agosto,ADMINISTRACION,normal,2 coincidencias
+Error de acceso a la plataforma,SOPORTE,normal,4 coincidencias
+Oferta especial solo esta semana,COMERCIAL,normal,3 coincidencias
+Reunión del jueves,REVISION_HUMANA,normal,sin coincidencias
+Reclamación sobre la entrega,CLIENTE,normal,2 coincidencias

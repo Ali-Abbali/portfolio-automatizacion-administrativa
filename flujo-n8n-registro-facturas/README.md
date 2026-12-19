@@ -1,28 +1,19 @@
-# Registro de facturas con n8n e IA
+# Flujo n8n de registro de facturas
 
-Flujo de n8n que extrae proveedor, fecha, número e importe de una factura con IA, valida los campos y avisa si falta algo o el importe no cuadra.
+Flujo importable en n8n (`workflow.json`): webhook que recibe el texto de una factura, extracción de campos, validación base+IVA=total y bifurcación —las válidas se registran en una hoja y las dudosas generan aviso de revisión—. `validar_facturas.py` es la misma lógica en Python para probarla sin n8n sobre 5 facturas de ejemplo (2 mal a propósito).
 
-## El problema
-Registrar a mano las facturas que llegan por correo en una hoja de control.
+## Cómo ejecutarlo
 
-## Qué hace
-- Disparador manual con texto de factura de ejemplo.
-- Nodo de IA que extrae los campos en JSON.
-- Validación: si falta un campo o el importe no es válido, aviso de excepción.
-- Si todo cuadra, fila nueva en la hoja de control.
+En Windows: doble clic en `ejecutar.bat`, o desde una terminal:
 
-## Cómo probarlo
-Importa `workflow.json` en tu n8n, conecta tus credenciales (nunca se suben al repo) y ejecuta con los textos de `ejemplos/`.
+```
+python validar_facturas.py
+# En n8n: Workflows > Import from File > workflow.json
+```
 
-## Datos de ejemplo
-100% ficticios. La factura 05 tiene un dato mal a propósito para enseñar cómo el flujo lo caza.
+## Salida
 
-## Qué aprendí
-- [Completar al construirlo]
-
-## Mejoras previstas
-- Disparador por correo real y adjuntos PDF.
+Consola con OK/REVISAR por factura y resumen.
 
 ---
-Proyecto personal desarrollado con apoyo de IA.
-Autor: Ali Abbali Cheqrouni — Administración, contabilidad y automatización de procesos.
+Datos 100% ficticios. Proyecto personal desarrollado con apoyo de IA.

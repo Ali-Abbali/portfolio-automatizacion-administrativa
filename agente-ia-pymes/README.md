@@ -1,13 +1,19 @@
 # Agente de IA para pymes
 
-Categoría: IA aplicada
+Atención al cliente desde base de conocimiento verificada (`conocimiento.csv`) citando la fuente. Lo que no sabe lo deriva a una persona y lo registra para ampliar la base.
 
-Asistente que responde consultas frecuentes y deriva a una persona cuando no tiene respuesta verificada.
+## Cómo ejecutarlo
 
-Tecnologías: IA · n8n · base de conocimiento
+En Windows: doble clic en `ejecutar.bat`, o desde una terminal:
 
-Datos 100% ficticios. Proyecto personal en construcción, desarrollado con apoyo de IA.
+```
+python main.py
+python main.py ¿Hacéis envíos a domicilio?
+```
 
-## TODO
-- [ ] Completar la implementación
-- [ ] Añadir casos de prueba
+## Salida
+
+Consola con la conversación de ejemplo y `salida/consultas_derivadas.txt`.
+
+---
+Datos 100% ficticios. Proyecto personal desarrollado con apoyo de IA.

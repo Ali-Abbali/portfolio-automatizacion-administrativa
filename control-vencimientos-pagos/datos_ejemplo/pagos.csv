@@ -1,5 +1,9 @@
-fecha_vencimiento,proveedor,numero,importe,estado
-2026-01-20,Proveedor Alfa,F-001,121.00,pendiente
-2026-01-22,Proveedor Beta,F-002,242.50,pendiente
-2026-02-15,Proveedor Gamma,F-003,89.99,pendiente
-2026-01-10,Proveedor Delta,F-004,450.00,pagado
+proveedor,concepto,importe,vencimiento,estado
+Alfa Suministros,Material de oficina,1210.00,2026-01-10,pendiente
+Beta Servicios,Mantenimiento trimestral,605.00,2026-01-18,pendiente
+Gamma Energía,Factura electricidad,342.55,2026-01-20,pendiente
+Delta Papelería,Papel y tóner,88.00,2026-01-25,pendiente
+Épsilon Limpieza,Limpieza enero,363.00,2026-02-01,pendiente
+Zeta Informática,Licencias anuales,1452.00,2026-02-10,pendiente
+Alfa Suministros,Material diciembre,968.00,2025-12-20,pagado
+Beta Servicios,Reparación urgente,217.80,2026-03-15,pendiente

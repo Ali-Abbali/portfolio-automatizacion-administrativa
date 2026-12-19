@@ -1,29 +1,19 @@
-# Asistente FAQ interno con IA
+# Asistente FAQ interno
 
-Responde preguntas frecuentes administrativas desde una base de conocimiento ficticia, citando la fuente y derivando a una persona si no sabe.
+Responde preguntas frecuentes desde una base de conocimiento en Markdown citando la sección fuente. Sin coincidencia suficiente deriva a una persona: no inventa respuestas.
 
-**Encaje en candidaturas:** Agentes de IA e implementación para empresas.
+## Cómo ejecutarlo
 
-## El problema
-[Completar: cómo se hace a mano hoy y qué cuesta en tiempo o errores.]
+En Windows: doble clic en `ejecutar.bat`, o desde una terminal:
 
-## Qué hace
-- Lee los datos ficticios de `datos_ejemplo/conocimiento.md`.
-- Genera un resumen por consola y marca los casos dudosos para revisión manual.
-- Nunca fuerza un resultado: lo que no cuadra se señala.
+```
+python src/main.py
+python src/main.py ¿Cuándo se pagan las nóminas?
+```
 
-## Cómo probarlo (Windows)
-Doble clic en `ejecutar.bat`.
+## Salida
 
-## Datos de ejemplo
-100% ficticios, creados para la demostración.
-
-## Qué aprendí
-- [Completar al construirlo]
-
-## Mejoras previstas
-- [Un siguiente paso realista]
+Consola con preguntas respondidas (una derivada) o la pregunta pasada por argumento.
 
 ---
-Proyecto personal desarrollado con apoyo de IA.
-Autor: Ali Abbali Cheqrouni — Administración, contabilidad y automatización de procesos.
+Datos 100% ficticios. Proyecto personal desarrollado con apoyo de IA.

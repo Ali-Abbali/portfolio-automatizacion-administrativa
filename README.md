@@ -1,16 +1,24 @@
-# Portfolio de automatización administrativa — Ali Abbali Cheqrouni
+# Portfolio de automatización e IA — Ali Abbali Cheqrouni
 
-Diez proyectos pequeños que demuestran automatización de procesos administrativos y contables con Python, Excel, n8n e IA. Todos los datos son 100% ficticios. Cada proyecto está pensado para un tipo de oferta:
+Catorce proyectos funcionales de automatización de procesos e IA aplicada
+a la empresa: administración y contabilidad, marketing y contenidos,
+finanzas y agentes de IA. Cada proyecto se ejecuta con sus datos de
+ejemplo y genera una salida real (CSV, Word, Excel o informe).
+En Windows, doble clic en el `ejecutar.bat` de cada carpeta.
 
-1. **conciliador-facturas-recibos** — facturación, tesorería y conciliación bancaria.
-2. **organizador-facturas-proveedores** — cuentas a pagar (P2P) y gestión documental.
-3. **flujo-n8n-registro-facturas** — automatización con n8n e IA.
-4. **control-vencimientos-pagos** — tesorería y P2P.
-5. **generador-documentos-excel-word** — administrativo y automatización de oficina.
-6. **clasificador-correos-ia** — prompt engineering y GenAI.
-7. **dashboard-contable-excel** — análisis de datos contables.
-8. **seguimiento-candidaturas** — automatización de procesos y CRM ligero.
-9. **extractor-datos-facturas** — OCR y gestión documental.
-10. **asistente-faq-interno** — agentes de IA e implementación para empresas.
+1. **conciliador-facturas-recibos** — conciliación de facturas con recibos bancarios.
+2. **organizador-facturas-proveedores** — archivo de facturas por reglas, con simulación.
+3. **flujo-n8n-registro-facturas** — flujo n8n importable + validador Python equivalente.
+4. **control-vencimientos-pagos** — vencimientos y previsión de desembolsos.
+5. **generador-documentos-excel-word** — documentos Word generados desde una tabla.
+6. **clasificador-correos-ia** — clasificación de correo por reglas + prompt para LLM.
+7. **dashboard-contable-excel** — Excel con fórmulas SUMIFS y gráfico.
+8. **seguimiento-candidaturas** — CRM ligero con avisos de seguimiento.
+9. **extractor-datos-facturas** — extracción y validación de importes.
+10. **asistente-faq-interno** — respuestas con fuente, deriva si no sabe.
+11. **pipeline-contenido-linkedin** — calendario y borradores con aprobación humana.
+12. **panel-finanzas-personales** — previsión mensual y alertas.
+13. **agente-ia-pymes** — atención al cliente desde base verificada.
+14. **automatizacion-marketing** — puntuación de contactos y borradores.
 
-Proyectos personales desarrollados con apoyo de IA.
+Todos los datos son 100% ficticios. Proyectos personales desarrollados con apoyo de IA.

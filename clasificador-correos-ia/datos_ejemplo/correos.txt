@@ -1,7 +1,23 @@
-Asunto: Factura de enero adjunta
-
-Asunto: URGENTE pago vencido
-
-Asunto: Consulta sobre horario
-
-Asunto: Reunión del lunes
+Asunto: Factura FAC-210 con vencimiento próximo
+Adjuntamos la factura del mes. El vencimiento es el día 20, pago pendiente de confirmar.
+---
+Asunto: URGENTE: último aviso de pago vencido
+Su factura sigue vencida. Rogamos regularizar hoy mismo.
+---
+Asunto: Solicitud de presupuesto
+Buenos días, queremos presupuesto para un pedido de 200 unidades y plazo de entrega.
+---
+Asunto: Días de vacaciones de agosto
+Solicito mis vacaciones y el certificado de empresa para el banco.
+---
+Asunto: Error de acceso a la plataforma
+No funciona mi contraseña y me da error al entrar.
+---
+Asunto: Oferta especial solo esta semana
+Descuento del 30% en toda la tienda. Promoción limitada.
+---
+Asunto: Reunión del jueves
+Confirmamos la reunión del jueves a las 10 en la oficina.
+---
+Asunto: Reclamación sobre la entrega
+La entrega llegó incompleta, presento reclamación formal.

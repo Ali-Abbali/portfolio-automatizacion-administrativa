@@ -1,4 +1,5 @@
-nombre,departamento,dias_vacaciones,fecha_inicio
-Empleado Uno,Administracion,22,2026-08-03
-Empleado Dos,Almacen,22,2026-07-20
-Empleado Tres,Comercial,20,2026-09-01
+nombre,departamento,dias,fecha_inicio,fecha_fin,ejercicio,dias_totales,dias_disfrutados
+Lucía Ferrer,Administración,5,03/08/2026,07/08/2026,2026,22,10
+Marco Ruiz,Almacén,10,17/08/2026,28/08/2026,2026,22,5
+Sara León,Comercial,3,02/04/2026,06/04/2026,2026,22,18
+Iván Soto,Administración,7,21/12/2026,30/12/2026,2026,22,12

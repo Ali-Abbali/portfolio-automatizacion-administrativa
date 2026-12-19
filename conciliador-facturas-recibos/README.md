@@ -1,28 +1,18 @@
 # Conciliador de facturas y recibos
 
-Cruza facturas con recibos bancarios y marca cada factura como conciliada, sin recibo o dudosa. Lo dudoso no se fuerza: va a revisión manual.
+Cruza facturas emitidas con recibos bancarios por referencia y, en su defecto, por importe único. Casos ambiguos o con diferencia de importe quedan como `REVISAR` para control manual; facturas sin cobro como `SIN RECIBO`. Para facturación, tesorería y conciliación bancaria.
 
-## El problema
-Cruzar facturas y recibos a mano es lento y se cuelan errores, sobre todo con importes repetidos.
+## Cómo ejecutarlo
 
-## Qué hace
-- Lee `datos_ejemplo/facturas.csv` y `datos_ejemplo/recibos.csv`.
-- Cruza por importe exacto y fecha del recibo dentro de 10 días de la factura.
-- Si un recibo puede cruzar con dos facturas, marca dudoso.
-- Genera `salida/resultado.csv` y un resumen por consola.
+En Windows: doble clic en `ejecutar.bat`, o desde una terminal:
 
-## Cómo probarlo (Windows)
-Doble clic en `ejecutar.bat`.
+```
+python src/conciliar.py
+```
 
-## Datos de ejemplo
-100% ficticios, con casos feos a propósito: sin recibo, importes repetidos y un abono.
+## Salida
 
-## Qué aprendí
-- [Completar al construirlo: qué te costó y cómo lo resolviste]
-
-## Mejoras previstas
-- Leer facturas en PDF con OCR.
+Consola con resumen (conciliadas / a revisar / sin recibo / recibos huérfanos) y `salida/resultado.csv` con el detalle.
 
 ---
-Proyecto personal desarrollado con apoyo de IA.
-Autor: Ali Abbali Cheqrouni — Administración, contabilidad y automatización de procesos.
+Datos 100% ficticios. Proyecto personal desarrollado con apoyo de IA.

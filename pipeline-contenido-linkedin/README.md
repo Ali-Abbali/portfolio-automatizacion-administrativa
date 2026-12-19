@@ -1,13 +1,18 @@
 # Pipeline de contenido para LinkedIn
 
-Categoría: Automatización de contenidos
+Calendario editorial de 4 semanas (martes y jueves) con borradores completos de automatización, IA, contabilidad y marketing, todos en `PENDIENTE_APROBACION`.
 
-Planificación, borradores y revisión de publicaciones con IA, sin publicar nada sin aprobación humana.
+## Cómo ejecutarlo
 
-Tecnologías: n8n · IA · hojas de cálculo
+En Windows: doble clic en `ejecutar.bat`, o desde una terminal:
 
-Datos 100% ficticios. Proyecto personal en construcción, desarrollado con apoyo de IA.
+```
+python main.py
+```
 
-## TODO
-- [ ] Completar la implementación
-- [ ] Añadir casos de prueba
+## Salida
+
+Consola con el calendario y `salida/calendario_contenido.csv` con los textos.
+
+---
+Datos 100% ficticios. Proyecto personal desarrollado con apoyo de IA.

@@ -1,5 +1,4 @@
-proveedor,carpeta_destino
-alfa,Proveedor Alfa
-beta,Proveedor Beta
-gamma,Proveedor Gamma
-delta,Proveedor Delta
+patron,carpeta,prefijo
+alfa,Alfa Suministros,FAC-ALFA
+beta,Beta Servicios,FAC-BETA
+gamma,Gamma Energía,FAC-GAMMA

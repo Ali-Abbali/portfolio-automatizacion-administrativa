@@ -1,14 +1,12 @@
-fecha,concepto,importe
-2026-01-07,Recibo proveedor,121.00
-2026-01-08,Recibo proveedor,242.50
-2026-01-09,Recibo proveedor,89.99
-2026-01-09,Recibo proveedor,121.00
-2026-01-12,Recibo proveedor,450.00
-2026-01-14,Recibo proveedor,310.40
-2026-01-15,Recibo proveedor,199.99
-2026-01-16,Recibo proveedor,60.50
-2026-01-19,Recibo proveedor,520.00
-2026-01-20,Recibo proveedor,145.20
-2026-01-22,Recibo proveedor,275.75
-2026-01-23,Recibo proveedor,410.10
-2026-01-24,Abono proveedor,-89.99
+id,referencia,concepto,importe,fecha
+R-01,F-2026-001,Transferencia Distribuciones Alfa,1210.00,2026-01-20
+R-02,F-2026-002,Transferencia Talleres Bravo,605.00,2026-01-21
+R-03,F-2026-003,Transferencia Hotel Costa Azul,2420.00,2026-01-24
+R-04,,Ingreso sin referencia,363.00,2026-01-25
+R-05,F-2026-005,Transferencia Clínica Prisma,840.00,2026-01-27
+R-06,,Transferencia Talleres Bravo,605.00,2026-01-28
+R-07,F-2026-007,Transferencia Logística del Duero,1815.00,2026-02-02
+R-08,F-2026-008,Transferencia Hotel Costa Azul,968.00,2026-02-03
+R-09,,Ingreso Papelería Central,217.80,2026-02-04
+R-10,F-2026-010,Transferencia Clínica Prisma,544.50,2026-02-05
+R-11,,Comisión bancaria,-12.00,2026-02-06

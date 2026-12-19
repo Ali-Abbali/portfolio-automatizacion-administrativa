@@ -1,13 +1,18 @@
 # Panel de finanzas personales
 
-Categoría: Finanzas
+Proyección de seis meses con ingresos, gastos fijos y pagos puntuales; marca meses críticos y calcula el colchón necesario. Cifras de ejemplo.
 
-Control de ingresos, gastos fijos, cuotas y previsión mensual con alertas de meses críticos.
+## Cómo ejecutarlo
 
-Tecnologías: Python · Excel
+En Windows: doble clic en `ejecutar.bat`, o desde una terminal:
 
-Datos 100% ficticios. Proyecto personal en construcción, desarrollado con apoyo de IA.
+```
+python main.py
+```
 
-## TODO
-- [ ] Completar la implementación
-- [ ] Añadir casos de prueba
+## Salida
+
+Consola mes a mes con alertas y `salida/prevision.csv`.
+
+---
+Datos 100% ficticios. Proyecto personal desarrollado con apoyo de IA.

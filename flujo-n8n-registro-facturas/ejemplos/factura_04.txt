@@ -1,4 +1,5 @@
-Factura D-009
-Proveedor: Delta Logística SL
-Fecha: 25/01/2026
-Total: 450,00 EUR
+Factura FAC-104
+Proveedor: Delta Papelería
+Base: 80,00
+IVA 10%: 8,00
+Total: 88,00

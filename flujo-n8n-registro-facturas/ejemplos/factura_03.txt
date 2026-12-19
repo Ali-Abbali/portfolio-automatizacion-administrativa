@@ -1,4 +1,5 @@
-Factura G-77
-Proveedor: Gamma Materiales SL
-Fecha: 20/01/2026
-Total: 89,99 EUR
+Factura FAC-103
+Proveedor: Gamma Energía SL
+Base: 200,00
+IVA 21%: 42,00
+Total: 252,00

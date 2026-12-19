@@ -1,45 +1,45 @@
-"""Organizador de facturas por reglas (datos ficticios).
-
-Modo simulación por defecto: no mueve nada. Con --mover mueve y
-registra en registro.log. Nunca sobrescribe un archivo existente.
-
-TODO Ali: añade tu patrón de nombre con fecha e importe cuando
-leas el contenido del PDF.
-"""
-import csv
-import os
-import shutil
-import sys
-
+"""Organiza facturas de proveedores según reglas por proveedor.
+Por defecto SIMULA sin tocar nada; con --aplicar copia a la carpeta
+destino y nunca sobrescribe (añade sufijo si el destino existe)."""
+import csv, os, shutil, sys
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-
-def cargar_reglas():
-    with open(os.path.join(BASE, "reglas.csv"), encoding="utf-8") as f:
-        return {fila["proveedor"]: fila["carpeta_destino"] for fila in csv.DictReader(f)}
-
+def destino_libre(ruta):
+    if not os.path.exists(ruta):
+        return ruta
+    raiz, ext = os.path.splitext(ruta); i = 2
+    while os.path.exists(f"{raiz}_{i}{ext}"):
+        i += 1
+    return f"{raiz}_{i}{ext}"
 
 def main():
-    mover = "--mover" in sys.argv
-    reglas = cargar_reglas()
+    aplicar = "--aplicar" in sys.argv
+    with open(os.path.join(BASE, "reglas.csv"), encoding="utf-8") as f:
+        reglas = list(csv.DictReader(f))
     entrada = os.path.join(BASE, "entrada_ejemplo")
     archivo = os.path.join(BASE, "archivo_ejemplo")
+    filas = []
     for nombre in sorted(os.listdir(entrada)):
-        if not nombre.lower().endswith(".pdf"):
+        if nombre.startswith("."):
             continue
-        destino = next((carpeta for clave, carpeta in reglas.items() if clave in nombre.lower()), None)
-        if destino is None:
-            print(f"SIN CLASIFICAR: {nombre}")
-            continue
-        ruta_destino = os.path.join(archivo, destino, nombre)
-        if os.path.exists(ruta_destino):
-            print(f"YA EXISTE, no sobrescribo: {nombre}")
-            continue
-        print(f"{'MUEVO' if mover else 'SIMULACIÓN'}: {nombre} -> {destino}/")
-        if mover:
-            os.makedirs(os.path.dirname(ruta_destino), exist_ok=True)
-            shutil.move(os.path.join(entrada, nombre), ruta_destino)
-
+        regla = next((r for r in reglas if r["patron"].lower() in nombre.lower()), None)
+        if regla:
+            destino = os.path.join(archivo, regla["carpeta"], f"{regla['prefijo']}_{nombre}")
+            estado = "ARCHIVAR"
+        else:
+            destino, estado = "", "REVISAR: proveedor no reconocido"
+        filas.append((nombre, estado, os.path.relpath(destino, BASE) if destino else "-"))
+        if aplicar and destino:
+            destino = destino_libre(destino)
+            os.makedirs(os.path.dirname(destino), exist_ok=True)
+            shutil.copy2(os.path.join(entrada, nombre), destino)
+    print("APLICADO (copias creadas)" if aplicar else "SIMULACIÓN (no se ha tocado ningún archivo)")
+    for nombre, estado, destino in filas:
+        print(f"  {nombre:38} {estado:32} -> {destino}")
+    print(f"Total: {len(filas)} archivos, {sum(1 for f in filas if f[1]=='ARCHIVAR')} a archivar, "
+          f"{sum(1 for f in filas if f[1]!='ARCHIVAR')} a revisar")
+    if not aplicar:
+        print("Para aplicar de verdad: python src/organizar.py --aplicar")
 
 if __name__ == "__main__":
     main()

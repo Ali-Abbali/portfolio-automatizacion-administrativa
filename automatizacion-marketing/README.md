@@ -1,13 +1,18 @@
 # Automatización de marketing
 
-Categoría: Marketing
+Puntúa contactos por señales de interés, los clasifica en caliente/tibio/frío y genera el borrador de seguimiento según el nivel, pendiente de revisión humana.
 
-Captación y seguimiento de contactos con mensajes revisados antes de enviar.
+## Cómo ejecutarlo
 
-Tecnologías: n8n · CRM · IA
+En Windows: doble clic en `ejecutar.bat`, o desde una terminal:
 
-Datos 100% ficticios. Proyecto personal en construcción, desarrollado con apoyo de IA.
+```
+python main.py
+```
 
-## TODO
-- [ ] Completar la implementación
-- [ ] Añadir casos de prueba
+## Salida
+
+Consola ordenada por puntuación y `salida/seguimiento_contactos.csv`.
+
+---
+Datos 100% ficticios. Proyecto personal desarrollado con apoyo de IA.

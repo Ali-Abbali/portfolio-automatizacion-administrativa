@@ -1,28 +1,19 @@
 # Organizador de facturas de proveedores
 
-Renombra y archiva facturas de proveedores siguiendo reglas editables en un CSV. Primero simula, después mueve. Nunca sobrescribe.
+Clasifica facturas recibidas por proveedor según `reglas.csv` (patrón en el nombre, carpeta destino, prefijo de renombrado). Lo no reconocido queda para revisión manual. Cuentas a pagar (P2P) y gestión documental.
 
-## El problema
-Las facturas llegan con nombres caóticos y archivarlas a mano consume horas.
+## Cómo ejecutarlo
 
-## Qué hace
-- Lee `reglas.csv`: proveedor -> carpeta destino.
-- Modo simulación por defecto: imprime qué haría sin mover nada.
-- Con `--mover` mueve de verdad y escribe `registro.log`.
-- Si el destino ya existe, lo marca y no sobrescribe.
+En Windows: doble clic en `ejecutar.bat`, o desde una terminal:
 
-## Cómo probarlo (Windows)
-Doble clic en `ejecutar.bat` (simulación).
+```
+python src/organizar.py            (simulación)
+python src/organizar.py --aplicar  (copia a archivo_ejemplo/, nunca sobrescribe)
+```
 
-## Datos de ejemplo
-100% ficticios.
+## Salida
 
-## Qué aprendí
-- [Completar al construirlo]
-
-## Mejoras previstas
-- Leer proveedor e importe del PDF con OCR.
+Consola con el plan archivo a archivo; con `--aplicar`, copias renombradas en `archivo_ejemplo/<proveedor>/`.
 
 ---
-Proyecto personal desarrollado con apoyo de IA.
-Autor: Ali Abbali Cheqrouni — Administración, contabilidad y automatización de procesos.
+Datos 100% ficticios. Proyecto personal desarrollado con apoyo de IA.

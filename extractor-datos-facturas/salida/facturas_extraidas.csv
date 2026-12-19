@@ -1,0 +1,6 @@
+numero,proveedor,fecha,base,iva,total,estado
+A-2026-031,Alfa Suministros SL,05/01/2026,1000.00,210.00,1210.00,OK
+B-118,Beta Servicios SA,07/01/2026,500.00,105.00,605.00,OK
+G-2026-77,Gamma Energía SL,09/01/2026,283.20,59.47,342.67,OK
+D-45,Delta Papelería,11/01/2026,80.00,8.00,95.00,REVISAR: 80.00+8.00 != 95.00
+E-2026-9,Épsilon Limpieza,13/01/2026,300.00,,363.00,REVISAR: faltan importes

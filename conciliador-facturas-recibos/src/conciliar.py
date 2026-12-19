@@ -1,72 +1,57 @@
-"""Conciliador de facturas y recibos (datos ficticios).
-
-Regla de cruce: importe exacto + fecha del recibo dentro de 10 días
-de la factura. Si hay más de un candidato, es DUDOSO y va a revisión
-manual. Nunca se fuerza un cruce.
-
-TODO Ali: este esqueleto funciona; tu trabajo es entenderlo, romperlo
-con casos nuevos y mejorarlo. Pistas en el plan de portfolio.
-"""
-import csv
-import os
-from datetime import date
-
+"""Concilia facturas emitidas con recibos bancarios por referencia y,
+en su defecto, por importe único. Lo ambiguo o con diferencia de
+importe queda para revisión manual: nunca se fuerza un cruce dudoso."""
+import csv, os
+from collections import defaultdict
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MARGEN_DIAS = 10
 
-
-def leer_csv(ruta):
-    with open(ruta, newline="", encoding="utf-8") as f:
+def leer(nombre):
+    with open(os.path.join(BASE, "datos_ejemplo", nombre), encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
-
-def a_centimos(importe):
-    return round(float(importe) * 100)
-
-
-def a_fecha(texto):
-    return date.fromisoformat(texto)
-
-
-def conciliar(facturas, recibos):
-    usados = set()
-    resultado = []
-    for factura in facturas:
-        importe = a_centimos(factura["importe"])
-        fecha = a_fecha(factura["fecha"])
-        candidatos = [
-            i for i, recibo in enumerate(recibos)
-            if i not in usados
-            and a_centimos(recibo["importe"]) == importe
-            and 0 <= (a_fecha(recibo["fecha"]) - fecha).days <= MARGEN_DIAS
-        ]
-        if len(candidatos) == 1:
-            usados.add(candidatos[0])
-            estado, motivo = "conciliado", "importe y fecha dentro del margen"
-        elif len(candidatos) > 1:
-            estado, motivo = "dudoso", "varios recibos posibles: revisión manual"
-        else:
-            estado, motivo = "sin recibo", "ningún recibo con ese importe en el margen"
-        resultado.append({**factura, "estado": estado, "motivo": motivo})
-    return resultado
-
-
 def main():
-    facturas = leer_csv(os.path.join(BASE, "datos_ejemplo", "facturas.csv"))
-    recibos = leer_csv(os.path.join(BASE, "datos_ejemplo", "recibos.csv"))
-    resultado = conciliar(facturas, recibos)
-    salida = os.path.join(BASE, "salida")
-    os.makedirs(salida, exist_ok=True)
-    with open(os.path.join(salida, "resultado.csv"), "w", newline="", encoding="utf-8") as f:
-        escritor = csv.DictWriter(f, fieldnames=list(resultado[0].keys()))
-        escritor.writeheader()
-        escritor.writerows(resultado)
-    for estado in ("conciliado", "sin recibo", "dudoso"):
-        filas = [r for r in resultado if r["estado"] == estado]
-        total = sum(float(r["importe"]) for r in filas)
-        print(f"{estado}: {len(filas)} facturas, {total:.2f} EUR")
-    print("Resultado en salida/resultado.csv")
-
+    facturas, recibos = leer("facturas.csv"), leer("recibos.csv")
+    por_ref = {r["referencia"]: r for r in recibos if r["referencia"]}
+    por_importe = defaultdict(list)
+    for r in recibos:
+        por_importe[round(float(r["importe"]), 2)].append(r)
+    usados, filas = set(), []
+    for fac in facturas:
+        importe = round(float(fac["importe"]), 2)
+        recibo, estado, nota = None, "", ""
+        candidato = por_ref.get(fac["numero"])
+        if candidato and candidato["id"] not in usados:
+            recibo = candidato
+            if round(float(candidato["importe"]), 2) == importe:
+                estado = "CONCILIADA"
+            else:
+                estado = "REVISAR"
+                nota = f"Referencia ok, importe distinto: {importe:.2f} vs {float(candidato['importe']):.2f}"
+        else:
+            libres = [r for r in por_importe[importe] if r["id"] not in usados]
+            if len(libres) == 1:
+                recibo, estado, nota = libres[0], "CONCILIADA", "Cruzada por importe único"
+            elif len(libres) > 1:
+                estado, nota = "REVISAR", f"{len(libres)} recibos con el mismo importe"
+            else:
+                estado, nota = "SIN RECIBO", "Sin recibo que la cubra"
+        if recibo:
+            usados.add(recibo["id"])
+        filas.append({"factura": fac["numero"], "cliente": fac["cliente"],
+                      "importe": f"{importe:.2f}", "estado": estado,
+                      "recibo": recibo["id"] if recibo else "", "nota": nota})
+    huerfanos = [r for r in recibos if r["id"] not in usados]
+    os.makedirs(os.path.join(BASE, "salida"), exist_ok=True)
+    destino = os.path.join(BASE, "salida", "resultado.csv")
+    with open(destino, "w", newline="", encoding="utf-8") as f:
+        esc = csv.DictWriter(f, fieldnames=list(filas[0])); esc.writeheader(); esc.writerows(filas)
+    resumen = defaultdict(int)
+    for fila in filas: resumen[fila["estado"]] += 1
+    print(f"Facturas procesadas: {len(filas)}")
+    for estado, n in sorted(resumen.items()): print(f"  {estado}: {n}")
+    print(f"Recibos sin factura asociada: {len(huerfanos)}")
+    for r in huerfanos: print(f"  - {r['id']} {r['concepto']} {float(r['importe']):.2f} EUR")
+    print(f"Informe: {destino}")
 
 if __name__ == "__main__":
     main()

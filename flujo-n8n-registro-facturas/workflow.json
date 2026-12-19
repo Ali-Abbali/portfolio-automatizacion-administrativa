@@ -1,11 +1,15 @@
 {
-  "name": "Registro de facturas con IA (ejemplo)",
+  "name": "Registro de facturas con IA",
   "nodes": [
     {
-      "parameters": {},
-      "name": "Inicio manual",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
+      "parameters": {
+        "path": "factura-recibida",
+        "httpMethod": "POST"
+      },
+      "id": "n1",
+      "name": "Webhook factura",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
       "position": [
         240,
         300
@@ -13,9 +17,10 @@
     },
     {
       "parameters": {
-        "jsCode": "// TODO Ali: pega aquí el texto de ejemplos/factura_01.txt\nreturn [{ json: { texto: '' } }];"
+        "jsCode": "const t = $input.first().json.texto || '';\nconst campo = (re) => (t.match(re) || [])[1] || null;\nconst num = (s) => s ? parseFloat(s.replace('.', '').replace(',', '.')) : null;\nreturn [{ json: { numero: campo(/Factura\\s+(\\S+)/i), proveedor: campo(/Proveedor:\\s*(.+)/i), base: num(campo(/Base:\\s*([\\d.,]+)/i)), iva: num(campo(/IVA[^:]*:\\s*([\\d.,]+)/i)), total: num(campo(/Total:\\s*([\\d.,]+)/i)) } }];"
       },
-      "name": "Texto de factura",
+      "id": "n2",
+      "name": "Extraer campos",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -25,11 +30,12 @@
     },
     {
       "parameters": {
-        "prompt": "Extrae proveedor, fecha, numero e importe total de esta factura ficticia y responde solo JSON: {{$json.texto}}"
+        "jsCode": "const f = $input.first().json;\nconst errores = [];\nif (!f.numero) errores.push('sin número');\nif (f.base == null || f.iva == null || f.total == null) errores.push('importes incompletos');\nelse if (Math.abs(f.base + f.iva - f.total) > 0.01) errores.push('base+IVA no cuadra con total');\nreturn [{ json: { ...f, valida: errores.length === 0, errores } }];"
       },
-      "name": "IA extrae campos",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 1,
+      "id": "n3",
+      "name": "Validar importes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         680,
         300
@@ -37,17 +43,116 @@
     },
     {
       "parameters": {
-        "jsCode": "// TODO Ali: valida que existan proveedor, fecha, numero e importe > 0.\n// Si falta algo, marca excepcion: true para el aviso.\nreturn $input.all();"
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.valida }}",
+              "value2": true
+            }
+          ]
+        }
       },
-      "name": "Validar campos",
-      "type": "n8n-nodes-base.code",
+      "id": "n4",
+      "name": "¿Válida?",
+      "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
         900,
         300
       ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "ID_HOJA_FACTURAS",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Facturas",
+          "mode": "name"
+        }
+      },
+      "id": "n5",
+      "name": "Registrar en hoja",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        1120,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "subject": "Factura a revisar: {{ $json.numero }}",
+        "text": "Errores: {{ $json.errores.join(', ') }}"
+      },
+      "id": "n6",
+      "name": "Avisar revisión manual",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        420
+      ]
     }
   ],
-  "connections": {},
-  "settings": {}
+  "connections": {
+    "Webhook factura": {
+      "main": [
+        [
+          {
+            "node": "Extraer campos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer campos": {
+      "main": [
+        [
+          {
+            "node": "Validar importes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar importes": {
+      "main": [
+        [
+          {
+            "node": "¿Válida?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Válida?": {
+      "main": [
+        [
+          {
+            "node": "Registrar en hoja",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar revisión manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
 }

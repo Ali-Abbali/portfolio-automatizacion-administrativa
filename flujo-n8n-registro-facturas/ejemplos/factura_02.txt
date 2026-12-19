@@ -1,4 +1,5 @@
-Factura B-118
-Proveedor: Beta Servicios SL
-Fecha: 12/01/2026
-Total: 242,50 EUR
+Factura FAC-102
+Proveedor: Beta Servicios SA
+Base: 500,00
+IVA 21%: 105,00
+Total: 605,00

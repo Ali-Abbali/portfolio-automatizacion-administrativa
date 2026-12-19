@@ -1,29 +1,19 @@
 # Generador de documentos Excel a Word
 
-Rellena una plantilla de Word con datos de una tabla (ejemplo: hojas de vacaciones) sin copiar a mano.
+Un documento Word real (.docx) por cada fila de la tabla: solicitud de vacaciones con empleado, departamento, fechas, tabla de días calculada y línea de firma. Datos en tabla, documentos listos sin teclear.
 
-**Encaje en candidaturas:** Administrativo, RRHH y automatización de oficina.
+## Cómo ejecutarlo
 
-## El problema
-[Completar: cómo se hace a mano hoy y qué cuesta en tiempo o errores.]
+En Windows: doble clic en `ejecutar.bat`, o desde una terminal:
 
-## Qué hace
-- Lee los datos ficticios de `datos_ejemplo/empleados.csv`.
-- Genera un resumen por consola y marca los casos dudosos para revisión manual.
-- Nunca fuerza un resultado: lo que no cuadra se señala.
+```
+pip install python-docx
+python src/main.py
+```
 
-## Cómo probarlo (Windows)
-Doble clic en `ejecutar.bat`.
+## Salida
 
-## Datos de ejemplo
-100% ficticios, creados para la demostración.
-
-## Qué aprendí
-- [Completar al construirlo]
-
-## Mejoras previstas
-- [Un siguiente paso realista]
+Un `.docx` por empleado en `salida/` y lista por consola.
 
 ---
-Proyecto personal desarrollado con apoyo de IA.
-Autor: Ali Abbali Cheqrouni — Administración, contabilidad y automatización de procesos.
+Datos 100% ficticios. Proyecto personal desarrollado con apoyo de IA.

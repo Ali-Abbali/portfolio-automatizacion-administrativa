@@ -1,4 +1,4 @@
-Factura X-000
-Proveedor: Desconocido
-Fecha: 32/13/2026
-Total: EUR
+Factura FAC-105
+Proveedor: Épsilon Limpieza
+Base: 300,00
+Total: 363,00

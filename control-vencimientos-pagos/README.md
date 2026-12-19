@@ -1,29 +1,18 @@
 # Control de vencimientos de pagos
 
-Avisa de facturas de proveedores que vencen en los próximos días para no pagar tarde ni perder descuentos por pronto pago.
+Descarta pagos ya realizados y clasifica los pendientes por urgencia (vencido / esta semana / este mes / más adelante) con el desembolso previsto a 7 y 30 días. Tesorería y cuentas a pagar.
 
-**Encaje en candidaturas:** Tesorería, cuentas a pagar (P2P) y administrativo contable.
+## Cómo ejecutarlo
 
-## El problema
-[Completar: cómo se hace a mano hoy y qué cuesta en tiempo o errores.]
+En Windows: doble clic en `ejecutar.bat`, o desde una terminal:
 
-## Qué hace
-- Lee los datos ficticios de `datos_ejemplo/pagos.csv`.
-- Genera un resumen por consola y marca los casos dudosos para revisión manual.
-- Nunca fuerza un resultado: lo que no cuadra se señala.
+```
+python src/main.py
+```
 
-## Cómo probarlo (Windows)
-Doble clic en `ejecutar.bat`.
+## Salida
 
-## Datos de ejemplo
-100% ficticios, creados para la demostración.
-
-## Qué aprendí
-- [Completar al construirlo]
-
-## Mejoras previstas
-- [Un siguiente paso realista]
+Consola ordenada por vencimiento con totales y `salida/vencimientos.csv`.
 
 ---
-Proyecto personal desarrollado con apoyo de IA.
-Autor: Ali Abbali Cheqrouni — Administración, contabilidad y automatización de procesos.
+Datos 100% ficticios. Proyecto personal desarrollado con apoyo de IA.

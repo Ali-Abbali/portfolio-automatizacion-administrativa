@@ -1,29 +1,18 @@
 # Clasificador de correos con IA
 
-Clasifica correos administrativos ficticios por tipo y urgencia con prompts, y marca los dudosos para revisión humana.
+Clasifica correos por tipo (factura de proveedor, cliente, administración, soporte, comercial) y urgencia. Empates y sin coincidencias van a revisión humana. Incluye `prompt.txt`, el prompt equivalente para un LLM.
 
-**Encaje en candidaturas:** Prompt engineering, GenAI y automatización documental.
+## Cómo ejecutarlo
 
-## El problema
-[Completar: cómo se hace a mano hoy y qué cuesta en tiempo o errores.]
+En Windows: doble clic en `ejecutar.bat`, o desde una terminal:
 
-## Qué hace
-- Lee los datos ficticios de `datos_ejemplo/correos.txt`.
-- Genera un resumen por consola y marca los casos dudosos para revisión manual.
-- Nunca fuerza un resultado: lo que no cuadra se señala.
+```
+python src/main.py
+```
 
-## Cómo probarlo (Windows)
-Doble clic en `ejecutar.bat`.
+## Salida
 
-## Datos de ejemplo
-100% ficticios, creados para la demostración.
-
-## Qué aprendí
-- [Completar al construirlo]
-
-## Mejoras previstas
-- [Un siguiente paso realista]
+Consola correo a correo y `salida/clasificacion.csv`.
 
 ---
-Proyecto personal desarrollado con apoyo de IA.
-Autor: Ali Abbali Cheqrouni — Administración, contabilidad y automatización de procesos.
+Datos 100% ficticios. Proyecto personal desarrollado con apoyo de IA.

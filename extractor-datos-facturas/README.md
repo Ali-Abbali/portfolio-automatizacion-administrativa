@@ -1,29 +1,18 @@
 # Extractor de datos de facturas
 
-Extrae proveedor, fecha, número e importe de textos de factura ficticios y valida que el total cuadra con base + IVA.
+Extrae número, proveedor, fecha, base, IVA y total del texto de facturas y valida base+IVA=total. Dos de las cinco de ejemplo están mal a propósito y salen a revisión.
 
-**Encaje en candidaturas:** OCR, gestión documental y cuentas a pagar.
+## Cómo ejecutarlo
 
-## El problema
-[Completar: cómo se hace a mano hoy y qué cuesta en tiempo o errores.]
+En Windows: doble clic en `ejecutar.bat`, o desde una terminal:
 
-## Qué hace
-- Lee los datos ficticios de `datos_ejemplo/facturas.txt`.
-- Genera un resumen por consola y marca los casos dudosos para revisión manual.
-- Nunca fuerza un resultado: lo que no cuadra se señala.
+```
+python src/main.py
+```
 
-## Cómo probarlo (Windows)
-Doble clic en `ejecutar.bat`.
+## Salida
 
-## Datos de ejemplo
-100% ficticios, creados para la demostración.
-
-## Qué aprendí
-- [Completar al construirlo]
-
-## Mejoras previstas
-- [Un siguiente paso realista]
+Consola por factura y `salida/facturas_extraidas.csv`.
 
 ---
-Proyecto personal desarrollado con apoyo de IA.
-Autor: Ali Abbali Cheqrouni — Administración, contabilidad y automatización de procesos.
+Datos 100% ficticios. Proyecto personal desarrollado con apoyo de IA.

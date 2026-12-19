@@ -1,4 +1,7 @@
-empresa,puesto,fecha_envio,estado,proxima_accion,fecha_accion
-Empresa Alfa,Administrativo,2026-01-05,enviada,esperar respuesta,2026-01-19
-Empresa Beta,Automatizacion IA,2026-01-07,entrevista,preparar entrevista,2026-01-14
-Empresa Gamma,Contable,2026-01-02,sin respuesta,enviar seguimiento,2026-01-12
+empresa,puesto,fecha_envio,ultimo_contacto,estado
+Bizneo HR,Administrativo de facturación,2026-01-05,2026-01-05,enviada
+Econocom,Treasury Assistant Junior,2026-01-06,2026-01-16,en proceso
+FCG Systems,Automation Engineer Junior,2026-01-02,2026-01-02,enviada
+MIOTI,Growth Automation Junior,2026-01-08,2026-01-08,enviada
+Empresa Ejemplo SA,Administrativo contable,2025-12-15,2026-01-10,rechazada
+Consultora Ficticia,Asistente de operaciones,2026-01-18,2026-01-18,entrevista
