@@ -1,0 +1,4 @@
+Factura B-118
+Proveedor: Beta Servicios SL
+Fecha: 12/01/2026
+Total: 242,50 EUR

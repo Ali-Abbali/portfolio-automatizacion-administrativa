@@ -1,0 +1,53 @@
+{
+  "name": "Registro de facturas con IA (ejemplo)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Inicio manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// TODO Ali: pega aquí el texto de ejemplos/factura_01.txt\nreturn [{ json: { texto: '' } }];"
+      },
+      "name": "Texto de factura",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "prompt": "Extrae proveedor, fecha, numero e importe total de esta factura ficticia y responde solo JSON: {{$json.texto}}"
+      },
+      "name": "IA extrae campos",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// TODO Ali: valida que existan proveedor, fecha, numero e importe > 0.\n// Si falta algo, marca excepcion: true para el aviso.\nreturn $input.all();"
+      },
+      "name": "Validar campos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        300
+      ]
+    }
+  ],
+  "connections": {},
+  "settings": {}
+}

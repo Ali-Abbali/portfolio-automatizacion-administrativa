@@ -1,0 +1,6 @@
+Factura F-2026-001
+Proveedor: Alfa Suministros SL
+Fecha: 05/01/2026
+Base: 100,00 EUR
+IVA 21%: 21,00 EUR
+Total: 121,00 EUR

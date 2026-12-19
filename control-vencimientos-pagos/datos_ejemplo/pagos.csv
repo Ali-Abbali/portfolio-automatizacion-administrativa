@@ -1,0 +1,5 @@
+fecha_vencimiento,proveedor,numero,importe,estado
+2026-01-20,Proveedor Alfa,F-001,121.00,pendiente
+2026-01-22,Proveedor Beta,F-002,242.50,pendiente
+2026-02-15,Proveedor Gamma,F-003,89.99,pendiente
+2026-01-10,Proveedor Delta,F-004,450.00,pagado

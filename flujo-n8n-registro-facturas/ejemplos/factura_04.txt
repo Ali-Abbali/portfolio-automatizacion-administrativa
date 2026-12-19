@@ -1,0 +1,4 @@
+Factura D-009
+Proveedor: Delta Logística SL
+Fecha: 25/01/2026
+Total: 450,00 EUR

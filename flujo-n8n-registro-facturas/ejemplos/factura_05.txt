@@ -1,0 +1,4 @@
+Factura X-000
+Proveedor: Desconocido
+Fecha: 32/13/2026
+Total: EUR

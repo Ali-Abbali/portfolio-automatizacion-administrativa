@@ -1,0 +1,4 @@
+Factura G-77
+Proveedor: Gamma Materiales SL
+Fecha: 20/01/2026
+Total: 89,99 EUR

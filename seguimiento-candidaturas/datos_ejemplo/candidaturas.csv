@@ -1,0 +1,4 @@
+empresa,puesto,fecha_envio,estado,proxima_accion,fecha_accion
+Empresa Alfa,Administrativo,2026-01-05,enviada,esperar respuesta,2026-01-19
+Empresa Beta,Automatizacion IA,2026-01-07,entrevista,preparar entrevista,2026-01-14
+Empresa Gamma,Contable,2026-01-02,sin respuesta,enviar seguimiento,2026-01-12

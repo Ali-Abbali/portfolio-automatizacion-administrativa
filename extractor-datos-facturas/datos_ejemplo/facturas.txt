@@ -1,0 +1,3 @@
+Factura F-001 | Proveedor Alfa | 05/01/2026 | Base 100,00 | IVA 21,00 | Total 121,00
+Factura F-002 | Proveedor Beta | 12/01/2026 | Base 200,00 | IVA 42,00 | Total 242,00
+Factura F-003 | Proveedor Gamma | 20/01/2026 | Base 50,00 | IVA 10,50 | Total 99,99

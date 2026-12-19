@@ -1,0 +1,5 @@
+fecha,tipo,concepto,base,iva
+2026-01-05,venta,Cliente Alfa,1000.00,210.00
+2026-01-08,gasto,Proveedor Beta,200.00,42.00
+2026-02-03,venta,Cliente Gamma,1500.00,315.00
+2026-02-10,gasto,Proveedor Delta,300.00,63.00
